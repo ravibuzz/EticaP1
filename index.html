@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado: Ética, Surdez e Libras na Prática Médica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .smooth-transition { transition: all 0.3s ease; }
+        .radio-custom:checked + div { border-color: #3b82f6; background-color: #eff6ff; }
+        .radio-custom:checked + div .circle { border-color: #3b82f6; border-width: 6px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white py-8 shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">Simulado Médico: Saúde Auditiva, História e Libras</h1>
+            <p class="text-blue-100 text-sm md:text-base">Treinamento intensivo para Provas de Residência, ENARE e Faculdade de Medicina.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 relative">
+        
+        <!-- Score Board (Hidden initially) -->
+        <div id="score-board" class="hidden bg-white rounded-xl shadow-lg p-6 text-center mb-8 border-t-4 border-blue-600">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Resultado do Simulado</h2>
+            <div class="text-5xl font-extrabold text-blue-600 mb-4">
+                <span id="score-correct">0</span><span class="text-2xl text-slate-400">/18</span>
+            </div>
+            <p id="score-message" class="text-lg text-slate-600 font-medium"></p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-6 text-blue-600 font-semibold hover:underline">Revisar questões abaixo</button>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be injected here by JS -->
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-8 mb-16 text-center" id="submit-container">
+            <button id="submit-btn" onclick="submitQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg text-lg smooth-transition transform hover:-translate-y-1 w-full md:w-auto">
+                Finalizar Simulado e Ver Gabarito
+            </button>
+            <p id="error-msg" class="text-red-500 font-medium mt-4 hidden">Por favor, responda todas as questões antes de finalizar.</p>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-6 text-center text-sm">
+        <p>Simulado criado para treinamento médico contínuo.</p>
+    </footer>
+
+    <script>
+        const quizData = [
+            // BLOCO 1
+            {
+                id: 1,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "Um médico de família atende uma criança surda acompanhada de seus pais, que são ouvintes. Durante a consulta, os pais questionam o médico sobre a eficácia exclusiva de terapias de oralização, mencionando que leram sobre um período histórico em que a língua de sinais foi proibida. Do ponto de vista histórico da educação de surdos, o marco que determinou a proibição do uso de sinais e a imposição do método oral restrito, causando grande impacto negativo na escolarização dessa população, foi:",
+                options: [
+                    { id: "A", text: "A fundação da Universidade Gallaudet nos Estados Unidos em 1864." },
+                    { id: "B", text: "A criação do Instituto de Surdos-Mudos de Paris pelo abade Charles Michel de L’Epée." },
+                    { id: "C", text: "A fundação do Imperial Instituto Nacional dos Surdos-Mudos no Brasil em 1857." },
+                    { id: "D", text: "O Congresso Internacional de Educadores Surdos (Congresso de Milão), ocorrido em 1880." },
+                    { id: "E", text: "A oficialização da American Sign Language (ASL) como língua em 1960." }
+                ],
+                correct: "D",
+                explanation: "<strong>A - Incorreta.</strong> A fundação da Univ. Gallaudet (1864) foi um avanço para a educação superior dos surdos com uso de sinais.<br><strong>B - Incorreta.</strong> L'Epée foi pioneiro no ensino metódico por sinais na Idade Moderna, promovendo a inclusão.<br><strong>C - Incorreta.</strong> A fundação do INES (1857) marca o início da educação formal de surdos no Brasil, adotando inicialmente a língua de sinais.<br><strong>D - Correta.</strong> O Congresso de Milão (1880) votou pela superioridade do método oral e baniu a língua de sinais da educação de surdos, gerando uma queda drástica na qualidade da escolarização que perdurou até meados de 1980.<br><strong>E - Incorreta.</strong> A oficialização da ASL (1960) é um marco positivo de reconhecimento linguístico."
+            },
+            {
+                id: 2,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "Uma equipe multiprofissional debate a formulação de um laudo para um paciente. O psiquiatra sugere o uso do termo 'surdo-mudo' devido à ausência de fala articulada oralmente pelo paciente. O fonoaudiólogo da equipe o corrige, fundamentando-se nos preceitos linguísticos e antropológicos modernos. Assinale a alternativa que justifica corretamente a inadequação do termo 'surdo-mudo':",
+                options: [
+                    { id: "A", text: "A mudez é uma privação total do sentido de ouvir, enquanto a surdez afeta apenas o aparelho fonador, logo os termos são excludentes." },
+                    { id: "B", text: "O surdo possui preservação anatômica e fisiológica do aparelho fonador, sendo a mudez uma condição distinta relacionada a lesões neste aparelho ou a distúrbios psicológicos; o surdo não fala oralmente apenas porque não tem o feedback auditivo natural." },
+                    { id: "C", text: "A legislação brasileira reconhece que todo surdo obrigatoriamente desenvolve a linguagem oral se submetido a implante coclear precoce, abolindo a mudez." },
+                    { id: "D", text: "O alfabeto manual (datilologia) substitui integralmente a necessidade de qualquer aparelho fonador, transformando a mudez em um conceito obsoleto na prática clínica." },
+                    { id: "E", text: "Na Idade Média, a crença de que 'se não há fala, não há pensamento' justificou a fusão dos termos, o que foi validado cientificamente nos dias atuais, mas evitado por questões estéticas." }
+                ],
+                correct: "B",
+                explanation: "<strong>A - Incorreta.</strong> A mudez afeta o aparelho fonador, a surdez é a privação de ouvir.<br><strong>B - Correta.</strong> O aparelho fonador do surdo, via de regra, é intacto. A mudez é uma patologia vocal ou psicológica primária. O surdo 'não fala' devido à falta de feedback auditivo, tornando 'surdo-mudo' medicamente impreciso e socialmente pejorativo.<br><strong>C - Incorreta.</strong> A legislação não obriga a oralização e reconhece a Libras.<br><strong>D - Incorreta.</strong> O alfabeto manual não 'substitui' o aparelho fonador biologicamente.<br><strong>E - Incorreta.</strong> A crença nefasta antiga é combatida e inválida cientificamente."
+            },
+            {
+                id: 3,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "Durante um simpósio sobre acessibilidade no Sistema Único de Saúde (SUS), discute-se a Lei nº 10.436/2002. Um gestor hospitalar afirma que a Libras é uma 'linguagem gestual' útil para a comunicação básica. Como debatedor, você deve refutar essa afirmação com base nos conceitos linguísticos e legais estabelecidos. Qual é a argumentação correta?",
+                options: [
+                    { id: "A", text: "A Libras não é linguagem, mas sim uma Língua, possuindo sistema linguístico de natureza visual-motora e estrutura gramatical própria, independente do português." },
+                    { id: "B", text: "A Libras é uma linguagem universal, compreendida por surdos de qualquer parte do mundo, diferentemente das línguas orais que possuem gramáticas regionais." },
+                    { id: "C", text: "O termo linguagem é adequado, pois a Libras, assim como a pintura e a música, carece de signos vocais ou regras combinatórias estabelecidas, dependendo exclusivamente da mímica." },
+                    { id: "D", text: "A Lei nº 10.436/2002 define a Libras como um recurso expressivo secundário (linguagem), exigindo que a oralização seja a língua primária no atendimento em saúde." },
+                    { id: "E", text: "A Libras deriva do método francês de oralização metódica, sendo considerada uma variação linguística do idioma francês, não possuindo status de língua autônoma no Brasil." }
+                ],
+                correct: "A",
+                explanation: "<strong>A - Correta.</strong> Conforme a Lei 10.436/2002, Libras é uma LÍNGUA de modalidade visual-motora, com estrutura gramatical própria.<br><strong>B - Incorreta.</strong> Libras não é universal (cada país tem a sua).<br><strong>C - Incorreta.</strong> Libras possui regras combinatórias rigorosas.<br><strong>D - Incorreta.</strong> A lei reconhece a Libras como meio legal de comunicação e expressão, não como recurso secundário subordinado à oralização.<br><strong>E - Incorreta.</strong> Libras tem influência francesa, mas é um sistema autônomo e não uma variação do francês falado."
+            },
+            {
+                id: 4,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "A história da educação de surdos no Brasil possui forte influência de métodos e profissionais estrangeiros. A respeito da origem da Língua Brasileira de Sinais (Libras) e das instituições de ensino no país, é correto afirmar que:",
+                options: [
+                    { id: "A", text: "O método oralista foi o pilar da fundação do INES (Instituto Nacional de Educação de Surdos), trazido por Thomas Hopkins Gallaudet diretamente dos Estados Unidos." },
+                    { id: "B", text: "A Libras originou-se de forma estritamente autônoma nas tribos indígenas brasileiras, sendo posteriormente adotada pelo Império." },
+                    { id: "C", text: "A fundação do atual INES em 1857 teve forte influência do professor francês Ernest Huet, razão pela qual a Libras possui grande influência da língua de sinais francesa." },
+                    { id: "D", text: "A oficialização da Libras ocorreu simultaneamente à da American Sign Language (ASL) nos anos 1960, devido a um acordo bilateral entre Brasil e EUA." },
+                    { id: "E", text: "Pedro Ponce de Léon, monge espanhol, foi trazido por Dom Pedro II para implementar a datilologia no Brasil, banindo o uso de sinais em favor da soletração." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> A fundação do INES baseou-se na língua de sinais trazida da França, não no oralismo americano.<br><strong>B - Incorreta.</strong> Origina-se da mescla de sinais locais com a Língua de Sinais Francesa.<br><strong>C - Correta.</strong> Dom Pedro II trouxe Ernest Huet (surdo francês) em 1857 para fundar o Imperial Instituto, espalhando a influência francesa na nossa Libras.<br><strong>D - Incorreta.</strong> ASL foi em 1960; Libras só foi oficializada em 2002.<br><strong>E - Incorreta.</strong> Ponce de Léon era do séc. XVI e não tem relação com D. Pedro II."
+            },
+            {
+                id: 5,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "A percepção da surdez variou drasticamente ao longo dos períodos históricos. Qual das alternativas abaixo correlaciona corretamente a época histórica com o seu paradigma em relação à pessoa surda?",
+                options: [
+                    { id: "A", text: "Antiguidade: Os surdos eram integrados em escolas públicas estatais, pois havia a compreensão de que a ausência de fala não impedia o pensamento cognitivo." },
+                    { id: "B", text: "Idade Contemporânea (pós-1880): Marcada pela ampla aceitação e expansão global do uso da língua de sinais em sala de aula, superando antigas abordagens médicas." },
+                    { id: "C", text: "Cristianismo Primitivo: A visão era estritamente eugenista; os malformados e surdos eram eliminados sem piedade, pois não poderiam servir nas guerras." },
+                    { id: "D", text: "Idade Média: Início da educação de surdos através de preceptores, muitos advindos da igreja, que utilizavam a oralização e gestos, superando a eliminação física da antiguidade." },
+                    { id: "E", text: "Idade Moderna: Thomas Hopkins Gallaudet e Charles Michel de L’Epée defenderam que os surdos só teriam salvação se oralizados, proibindo o ensino de leitura e escrita." }
+                ],
+                correct: "D",
+                explanation: "<strong>A - Incorreta.</strong> Na Antiguidade a visão era severa ('sem fala, sem pensamento'), e muitos eram abandonados.<br><strong>B - Incorreta.</strong> O período pós-1880 (Congresso de Milão) foi marcado pela proibição dos sinais.<br><strong>C - Incorreta.</strong> A eugenia ocorria na Antiguidade. O Cristianismo introduziu piedade e proteção (possuíam alma).<br><strong>D - Correta.</strong> Na Idade Média surgiram preceptores religiosos que tentavam educar surdos via oralização e gestos.<br><strong>E - Incorreta.</strong> L'Epée (Idade Moderna) defendeu o ensino por sinais metódicos, não a proibição da escrita."
+            },
+            {
+                id: 6,
+                block: "BLOCO 1: Contexto Histórico, Sócio-Antropológico e Legislação",
+                text: "O Decreto nº 5.626/2005 traz definições cruciais para a garantia de direitos e a compreensão biopsicossocial do paciente surdo. Segundo os ditames legais e a perspectiva cultural, o que caracteriza primordialmente uma 'pessoa surda'?",
+                options: [
+                    { id: "A", text: "É o indivíduo que apresenta privação parcial da audição, mas interage com o mundo predominantemente por meio da linguagem oral e leitura labial." },
+                    { id: "B", text: "É o paciente com qualquer grau de redução da capacidade de ouvir, de leve a profunda, independentemente da língua que adota para comunicação social." },
+                    { id: "C", text: "É aquela que, por ter perda auditiva, compreende e interage com o mundo por meio de experiências visuais, manifestando sua cultura principalmente pelo uso da Libras." },
+                    { id: "D", text: "Trata-se do indivíduo que sofreu anóxia cerebral ou doenças infecciosas pós-natais que resultaram em lesão do nervo auditivo bilateralmente." },
+                    { id: "E", text: "É o sujeito que apresenta mudez associada à perda auditiva neurossensorial, configurando a dupla deficiência sensorial e fonatória." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> Refere-se mais ao deficiente auditivo oralizado.<br><strong>B - Incorreta.</strong> Isso define 'deficiência auditiva' de forma ampla e clínica.<br><strong>C - Correta.</strong> Transcrição exata do Decreto 5.626/05 (Art. 2º): interage com o mundo por experiências visuais, manifestando cultura principalmente pela Libras.<br><strong>D - Incorreta.</strong> É uma etiologia, não o conceito legal de pessoa surda.<br><strong>E - Incorreta.</strong> Mistura mudez e surdez."
+            },
+            // BLOCO 2
+            {
+                id: 7,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "Um paciente de 45 anos chega ao ambulatório de otorrinolaringologia queixando-se de hipoacusia à direita. Na anamnese, relata história de otites médias de repetição na infância e, à otoscopia, nota-se grande perfuração da membrana timpânica. Considerando a fisiologia da audição, a via normal de propagação do som que está interrompida ou prejudicada neste paciente segue a seguinte ordem cronológica e anatômica:",
+                options: [
+                    { id: "A", text: "Tímpano → cóclea → ossículos (martelo, bigorna e estribo) → células ciliadas → nervo auditivo." },
+                    { id: "B", text: "Tímpano → ossículos (martelo, bigorna e estribo) → cóclea → células ciliadas → nervo auditivo." },
+                    { id: "C", text: "Canal auditivo → células ciliadas → ossículos (martelo, bigorna e estribo) → tímpano → cóclea." },
+                    { id: "D", text: "Cóclea → tímpano → células ciliadas → ossículos (martelo, bigorna e estribo) → córtex cerebral." },
+                    { id: "E", text: "Ossículos (martelo, bigorna e estribo) → tímpano → cóclea → nervo auditivo → células ciliadas." }
+                ],
+                correct: "B",
+                explanation: "<strong>A, C, D e E - Incorretas.</strong> Apresentam a ordem anatômica e fisiológica invertida ou embaralhada.<br><strong>B - Correta.</strong> O som viaja: canal externo → tímpano → cadeia ossicular (ouvido médio) → cóclea (ouvido interno) → células ciliadas → nervo auditivo."
+            },
+            {
+                id: 8,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "Paciente de 68 anos, trabalhador da construção civil (operador de britadeira) por 35 anos sem uso adequado de EPI. Apresenta perda auditiva severa e zumbido constante. O médico explica que o dano ocorreu em estruturas nervosas específicas que convertem a vibração mecânica em impulsos elétricos. Qual tipo de perda auditiva e qual estrutura anatômica estão primariamente acometidas neste quadro ocupacional?",
+                options: [
+                    { id: "A", text: "Perda auditiva condutiva; membrana timpânica." },
+                    { id: "B", text: "Perda auditiva mista; cadeia ossicular e meato acústico externo." },
+                    { id: "C", text: "Perda auditiva condutiva; janela oval e estribo." },
+                    { id: "D", text: "Perda auditiva neurossensorial; células ciliadas no interior da cóclea." },
+                    { id: "E", text: "Perda auditiva neurossensorial; conduto auditivo externo." }
+                ],
+                correct: "D",
+                explanation: "<strong>A, B e C - Incorretas.</strong> Dano por ruído crônico não lesa primariamente a condução mecânica (tímpano/ossículos).<br><strong>D - Correta.</strong> A exposição a ruído intenso (como britadeira) causa degeneração irreversível das células ciliadas dentro da cóclea (fatores neurossensoriais).<br><strong>E - Incorreta.</strong> Conduto externo não faz conversão elétrica."
+            },
+            {
+                id: 9,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "Um recém-nascido pré-termo extremo (28 semanas) evoluiu com sepse neonatal por Gram-negativos e necessitou do uso prolongado de antibióticos aminoglicosídeos e internação prolongada em UTI neonatal com episódios de anóxia. A triagem auditiva neonatal e o BERA (Potencial Evocado Auditivo de Tronco Encefálico) alterados sugerem perda auditiva permanente. Sobre as etiologias da surdez apresentadas no caso, é correto afirmar que:",
+                options: [
+                    { id: "A", text: "O uso de aminoglicosídeos configura a exposição a substâncias ototóxicas, que geralmente causam perda auditiva do tipo condutiva reversível." },
+                    { id: "B", text: "A prematuridade, a anóxia cerebral e o uso de drogas ototóxicas são fatores de risco clássicos para perda auditiva neurossensorial pré e pós-natal." },
+                    { id: "C", text: "A anóxia cerebral lesa primariamente os ossículos do ouvido médio, poupando a estrutura coclear." },
+                    { id: "D", text: "A etiologia apresentada caracteriza uma perda auditiva mista de causa estritamente genética." },
+                    { id: "E", text: "Nesses quadros, a surdez se instala por perfuração secundária do tímpano decorrente da infecção sistêmica." }
+                ],
+                correct: "B",
+                explanation: "<strong>A - Incorreta.</strong> Aminoglicosídeos causam perda neurossensorial permanente, não condutiva reversível.<br><strong>B - Correta.</strong> Genética, prematuridade, anóxia cerebral, drogas ototóxicas e infecções são etiologias clássicas de surdez (frequentemente neurossensorial).<br><strong>C - Incorreta.</strong> Anóxia afeta as vias nervosas/cóclea, não os ossículos.<br><strong>D - Incorreta.</strong> Fatores exógenos descritos, não causa genética pura.<br><strong>E - Incorreta.</strong> A sepse age sistemicamente no nervo, não perfurando o tímpano de fora para dentro."
+            },
+            {
+                id: 10,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "Durante a transdução do sinal sonoro humano, processos mecânicos e hidrodinâmicos são convertidos em neuroquímicos. O evento fisiológico exato em que a 'pressão e o movimento' se tornam um 'estímulo a ser enviado ao cérebro' ocorre quando:",
+                options: [
+                    { id: "A", text: "Os ossículos do ouvido médio (martelo, bigorna e estribo) se chocam diretamente contra o nervo craniano vestibulococlear." },
+                    { id: "B", text: "O som entra pelo canal auditivo e atinge o tímpano, gerando o primeiro potencial de ação." },
+                    { id: "C", text: "A movimentação do líquido no interior da cóclea, impulsionada pela pressão dos ossículos, ativa as células ciliadas." },
+                    { id: "D", text: "As ondas sonoras atravessam o córtex auditivo primário, causando vibração da substância cinzenta." },
+                    { id: "E", text: "A cadeia ossicular amplifica a frequência do som, dispensando a necessidade de líquidos no ouvido interno para estimular o nervo." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> Ossículos transmitem movimento à janela oval da cóclea, não diretamente ao nervo.<br><strong>B - Incorreta.</strong> No tímpano a energia ainda é mecânica.<br><strong>C - Correta.</strong> O líquido coclear se move pela força dos ossículos, ativando os cílios das células ciliadas, o que gera o potencial elétrico (transdução mecanoelétrica).<br><strong>D - Incorreta.</strong> Ondas sonoras (ar) não entram no cérebro.<br><strong>E - Incorreta.</strong> O líquido coclear é indispensável."
+            },
+            {
+                id: 11,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "Um paciente idoso apresenta rolha de cerúmen bilateralmente (excesso de cera impactada), além de audiometria indicando presbiacusia (degeneração natural do nervo auditivo pela idade). Este quadro clínico configura uma:",
+                options: [
+                    { id: "A", text: "Perda auditiva neurossensorial pura, visto que a presbiacusia se sobrepõe ao cerúmen." },
+                    { id: "B", text: "Perda auditiva condutiva pura, pois a remoção da cera restaurará integralmente a audição." },
+                    { id: "C", text: "Perda auditiva mista, envolvendo tanto alterações na condução do som (ouvido externo) quanto danos neurossensoriais associados ao envelhecimento." },
+                    { id: "D", text: "Mudez neurogênica, já que o paciente perderá a capacidade de articular a fala." },
+                    { id: "E", text: "Surdez genética de manifestação tardia." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> Ignora o componente condutivo da cera.<br><strong>B - Incorreta.</strong> Remover a cera não cura a presbiacusia neurossensorial.<br><strong>C - Correta.</strong> Perda mista combina fator condutivo (cera) e dano interno (presbiacusia).<br><strong>D - Incorreta.</strong> Sem relação com mudez.<br><strong>E - Incorreta.</strong> É etiologia adquirida/degenerativa, não genética."
+            },
+            {
+                id: 12,
+                block: "BLOCO 2: Fisiologia da Audição e Patologia",
+                text: "O conceito de transdução mecanoelétrica é o pilar da neurofisiologia da audição. Levando em conta o caminho do som, qual é a alternativa que descreve o papel fisiológico do ouvido médio (conjunto tímpano-ossicular)?",
+                options: [
+                    { id: "A", text: "Realizar a análise tonotópica do som, separando frequências agudas e graves antes de enviá-las ao córtex." },
+                    { id: "B", text: "Amplificar o som recebido do canal auditivo e conduzir essa pressão vibratória para o fluido do ouvido interno (cóclea)." },
+                    { id: "C", text: "Converter os impulsos mecânicos em potenciais de ação diretamente através da membrana timpânica." },
+                    { id: "D", text: "Proteger o ouvido interno filtrando unicamente sons acima de 120 decibéis, evitando o trauma acústico." },
+                    { id: "E", text: "Produzir substâncias lubrificantes (cerúmen) para facilitar o deslizamento das ondas sonoras em direção ao cérebro." }
+                ],
+                correct: "B",
+                explanation: "<strong>A - Incorreta.</strong> Análise tonotópica ocorre na cóclea.<br><strong>B - Correta.</strong> O tímpano capta ondas aéreas e os ossículos funcionam como alavancas, amplificando a força mecânica para movimentar o fluido da cóclea.<br><strong>C - Incorreta.</strong> Conversão elétrica ocorre na cóclea.<br><strong>D - Incorreta.</strong> Não filtra 'unicamente' sons extremos de forma perfeita.<br><strong>E - Incorreta.</strong> Cerúmen é produzido no ouvido externo."
+            },
+            // BLOCO 3
+            {
+                id: 13,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "Um paciente deseja pleitear uma vaga de emprego destinada a Pessoas com Deficiência (PcD). Ele apresenta uma audiometria tonal que revela os seguintes limiares auditivos na orelha direita: 500Hz = 35dB, 1000Hz = 40dB, 2000Hz = 30dB, 3000Hz = 35dB; e na orelha esquerda: 500Hz = 30dB, 1000Hz = 30dB, 2000Hz = 35dB, 3000Hz = 35dB. À luz do Decreto nº 5.626/2005, qual deve ser a conduta do médico do trabalho?",
+                options: [
+                    { id: "A", text: "Enquadrar o paciente como PcD, pois ele apresenta perda auditiva leve, o que já o qualifica legalmente." },
+                    { id: "B", text: "Indeferir o enquadramento como PcD, pois a lei exige surdez profunda unilateral superior a 91 dB para enquadramento legal." },
+                    { id: "C", text: "Enquadrar o paciente como PcD, visto que a média nas frequências exigidas é superior a 21 dB, caracterizando deficiência auditiva." },
+                    { id: "D", text: "Indeferir o enquadramento, pois o Decreto considera deficiência auditiva apenas a perda bilateral de 41 dB ou mais, aferida nas frequências de 500Hz, 1.000Hz, 2.000Hz e 3.000Hz." },
+                    { id: "E", text: "Encaminhar para o teste de emissões otoacústicas, pois a audiometria tonal não possui validade legal no Brasil para este fim." }
+                ],
+                correct: "D",
+                explanation: "<strong>A, B e C - Incorretas.</strong> A lei exige perda igual ou maior a 41dB bilateralmente. Perda leve (21-40dB) não se qualifica como PcD pelo decreto.<br><strong>D - Correta.</strong> O parágrafo único do Decreto nº 5.626/05 exige perda bilateral de 41 dB ou mais. No caso, nenhuma das orelhas atingiu a média ≥ 41dB (perda moderada), permanecendo na faixa de perda leve.<br><strong>E - Incorreta.</strong> A audiometria tonal é o padrão-ouro legal."
+            },
+            {
+                id: 14,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "Na prática médica, é essencial correlacionar os níveis audiométricos com a limitação funcional do paciente no cotidiano. Um paciente diagnosticado com Perda Auditiva Moderada (limiar entre 41 e 70 dB) terá, tipicamente, qual conjunto de limitações não tratadas?",
+                options: [
+                    { id: "A", text: "Incapacidade total de ouvir qualquer som, até mesmo turbinas de avião ou motosserras." },
+                    { id: "B", text: "Dificuldade apenas para escutar sons suaves como o canto dos passarinhos ou sussurros." },
+                    { id: "C", text: "Dificuldade para ouvir o latido de um cachorro, bebê chorando, aspirador de pó e incapacidade de compreender a fala em intensidade normal." },
+                    { id: "D", text: "Ouve sons de intensidade normal, mas apresenta falhas pontuais apenas no discernimento de frequências agudas da fala." },
+                    { id: "E", text: "Não consegue ouvir o toque do telefone ou o ruído de uma britadeira a um metro de distância, sendo incapaz de usar aparelhos auditivos convencionais." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> Relativo a surdez profunda/cofose.<br><strong>B - Incorreta.</strong> Relativo a perda Leve (21-40 dB).<br><strong>C - Correta.</strong> Quadro exato da Perda Moderada (41 a 70 dB): dificuldade em ouvir latidos, choro, aspirador, e falha na compreensão da fala normal.<br><strong>D - Incorreta.</strong> Falhas pontuais ocorrem em perfis iniciais, não definem o todo da moderada.<br><strong>E - Incorreta.</strong> Incapacidade de escutar toque de telefone retrata perda Severa (71 a 90 dB)."
+            },
+            {
+                id: 15,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "Uma professora de educação infantil nota que um aluno de 5 anos frequentemente ignora chamados suaves, não interage quando os colegas cochicham e tem dificuldade para entender orientações em sala quando há muito barulho de fundo (embora ouça normalmente se ela falar em tom regular, de frente para ele). A triagem audiológica aponta uma perda que se enquadra na faixa de 21 a 40 decibéis. Qual é o diagnóstico audiológico correspondente a esse quadro?",
+                options: [
+                    { id: "A", text: "Audição Normal." },
+                    { id: "B", text: "Perda Auditiva Leve." },
+                    { id: "C", text: "Perda Auditiva Moderada." },
+                    { id: "D", text: "Perda Auditiva Severa." },
+                    { id: "E", text: "Perda Auditiva Profunda." }
+                ],
+                correct: "B",
+                explanation: "<strong>A - Incorreta.</strong> Normal é 0 a 20 dB.<br><strong>B - Correta.</strong> A faixa de 21 a 40 dB corresponde à Perda Auditiva Leve, com dificuldade em sons suaves e ambientes ruidosos.<br><strong>C, D e E - Incorretas.</strong> Correspondem a 41-70dB, 71-90dB e >91dB."
+            },
+            {
+                id: 16,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "Do ponto de vista clínico e antropológico abordado nos estudos de surdez, há uma distinção fundamental entre 'Deficiência Auditiva' e 'Surdez'. Assinale a alternativa que reflete corretamente essas perspectivas:",
+                options: [
+                    { id: "A", text: "Deficiência auditiva e surdez são termos perfeitamente sinônimos tanto na prática otorrinolaringológica quanto nos estudos sociológicos contemporâneos." },
+                    { id: "B", text: "A pessoa com deficiência auditiva geralmente não possui resíduo auditivo algum, dependendo exclusivamente da Libras, enquanto o 'Surdo' é aquele que usa aparelho e oraliza." },
+                    { id: "C", text: "A deficiência auditiva é um termo clínico amplo (qualquer grau de redução), cujos indivíduos geralmente desenvolvem linguagem oral com apoio. A 'surdez' indica perda severa/profunda, muitas vezes com um forte viés de identidade cultural (Língua de Sinais)." },
+                    { id: "D", text: "O conceito de Surdez (com 'S' maiúsculo) atrela-se a uma perspectiva exclusivamente fisiológica, focada na medicalização e normalização do déficit de audição." },
+                    { id: "E", text: "A deficiência auditiva é uma condição psiquiátrica de negação do som, enquanto a surdez é a lesão anatômica da cóclea." }
+                ],
+                correct: "C",
+                explanation: "<strong>A - Incorreta.</strong> Possuem delineamentos distintos (clínico vs. socioantropológico).<br><strong>B - Incorreta.</strong> É o oposto. A deficiência auditiva refere-se ao deficiente que oraliza. O Surdo (aspecto cultural) abraça a Libras.<br><strong>C - Correta.</strong> Deficiência auditiva é um termo clínico (de leve a profundo, usa resíduo, aparelhos). A Surdez aponta para ausência de percepção sonora útil e engloba a cultura Libras.<br><strong>D - Incorreta.</strong> O 'Surdo' opõe-se à medicalização.<br><strong>E - Incorreta.</strong> Deficiência não é negação psiquiátrica."
+            },
+            {
+                id: 17,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "A correlação entre as fontes sonoras cotidianas e o nível de decibéis (dB) é uma ferramenta importante na anamnese de medicina do trabalho. Um paciente relata que não consegue escutar o toque de um telefone ao seu lado e apresenta extrema dificuldade em compreender a fala, mesmo em ambiente silencioso. Só reage a sons muito altos. Este perfil se encaixa mais adequadamente em qual grau de perda auditiva?",
+                options: [
+                    { id: "A", text: "Leve." },
+                    { id: "B", text: "Moderada." },
+                    { id: "C", text: "Severa." },
+                    { id: "D", text: "Profunda." },
+                    { id: "E", text: "Normal com distúrbio do processamento auditivo central." }
+                ],
+                correct: "C",
+                explanation: "<strong>A e B - Incorretas.</strong> Leve e Moderada ainda percebem a campainha ou telefone, embora a moderada dificulte a compreensão da fala.<br><strong>C - Correta.</strong> A dificuldade em escutar um telefone tocando e a impossibilidade de compreender a fala caracterizam a Perda Severa (71 a 90 dB).<br><strong>D - Incorreta.</strong> A profunda não ouve nem sons muito altos como britadeiras; o não ouvir o telefone é marco da severa.<br><strong>E - Incorreta.</strong> Trata-se de rebaixamento de limiar periférico."
+            },
+            {
+                id: 18,
+                block: "BLOCO 3: Classificação, Audiometria e Critérios Legais",
+                text: "Um jovem chega ao consultório usando um implante coclear desativado no momento e se comunica fluidamente com o médico através de um intérprete de Libras. O paciente afirma não ouvir uma betoneira, um caminhão passando ou a decolagem de um avião sem o auxílio do implante. Clinicamente, o limiar auditivo esperado na audiometria sem prótese deste paciente é:",
+                options: [
+                    { id: "A", text: "Entre 0 e 20 dB." },
+                    { id: "B", text: "Entre 21 e 40 dB." },
+                    { id: "C", text: "Entre 41 e 70 dB." },
+                    { id: "D", text: "Entre 71 e 90 dB." },
+                    { id: "E", text: "Superior a 91 dB." }
+                ],
+                correct: "E",
+                explanation: "<strong>A, B, C e D - Incorretas.</strong> Pacientes com perdas mais leves a severas conseguiriam ouvir um motor de avião (em torno de 130-140 dB) ou caminhão.<br><strong>E - Correta.</strong> A total incapacidade de ouvir ruídos extremamente altos (turbina de avião, motosserra, betoneira) caracteriza a Perda Auditiva Profunda (>91 dB). Nesses casos, usa-se Libras ou implante coclear."
+            }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let currentBlock = "";
+            let html = "";
+
+            quizData.forEach((q, index) => {
+                // Add block header if it changes
+                if (q.block !== currentBlock) {
+                    html += `
+                        <div class="mt-10 mb-6 bg-slate-800 text-white p-3 px-5 rounded-lg shadow-sm border-l-4 border-blue-500">
+                            <h3 class="font-bold text-lg">${q.block}</h3>
+                        </div>
+                    `;
+                    currentBlock = q.block;
+                }
+
+                html += `
+                    <div id="card-${q.id}" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6 transition-all duration-300">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-blue-100 text-blue-700 font-bold rounded-full w-8 h-8 flex items-center justify-center shrink-0 mr-4">
+                                ${index + 1}
+                            </div>
+                            <h4 class="text-lg font-semibold text-slate-800 leading-relaxed">${q.text}</h4>
+                        </div>
+                        
+                        <div class="space-y-3 pl-0 md:pl-12">
+                `;
+
+                q.options.forEach(opt => {
+                    const inputId = `q${q.id}_${opt.id}`;
+                    html += `
+                        <label for="${inputId}" id="label-${inputId}" class="relative flex items-start p-4 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 smooth-transition group">
+                            <input type="radio" name="q${q.id}" id="${inputId}" value="${opt.id}" class="radio-custom sr-only" onchange="selectAnswer(${q.id}, '${opt.id}')">
+                            <div class="w-full flex items-start pointer-events-none">
+                                <div class="w-5 h-5 rounded-full border-2 border-slate-300 mr-3 mt-0.5 shrink-0 circle flex items-center justify-center smooth-transition bg-white"></div>
+                                <span class="text-slate-700 font-medium"><strong>${opt.id})</strong> ${opt.text}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        
+                        <!-- Explanation Box (Hidden initially) -->
+                        <div id="explanation-${q.id}" class="hidden mt-6 pl-0 md:pl-12">
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg">
+                                <h5 class="font-bold text-blue-800 mb-2 flex items-center">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Comentário da Questão
+                                </h5>
+                                <div class="text-slate-700 text-sm md:text-base leading-relaxed">
+                                    ${q.explanation}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectAnswer(questionId, optionId) {
+            if (isSubmitted) return;
+            userAnswers[questionId] = optionId;
+            document.getElementById('error-msg').classList.add('hidden');
+            
+            // Re-style all labels for this question to default
+            const q = quizData.find(x => x.id === questionId);
+            q.options.forEach(opt => {
+                const label = document.getElementById(`label-q${questionId}_${opt.id}`);
+                label.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50', 'border-blue-300');
+            });
+            
+            // Add focus style to selected
+            const selectedLabel = document.getElementById(`label-q${questionId}_${optionId}`);
+            selectedLabel.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50', 'border-blue-300');
+        }
+
+        function submitQuiz() {
+            // Check if all answered
+            if (Object.keys(userAnswers).length < quizData.length) {
+                document.getElementById('error-msg').classList.remove('hidden');
+                // Scroll to first unanswered
+                const firstUnanswered = quizData.find(q => !userAnswers[q.id]);
+                if(firstUnanswered){
+                    document.getElementById(`card-${firstUnanswered.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    document.getElementById(`card-${firstUnanswered.id}`).classList.add('animate-pulse');
+                    setTimeout(() => document.getElementById(`card-${firstUnanswered.id}`).classList.remove('animate-pulse'), 1000);
+                }
+                return;
+            }
+
+            isSubmitted = true;
+            let score = 0;
+
+            quizData.forEach(q => {
+                const userAnswer = userAnswers[q.id];
+                const isCorrect = userAnswer === q.correct;
+                if (isCorrect) score++;
+
+                // Disable inputs
+                q.options.forEach(opt => {
+                    const input = document.getElementById(`q${q.id}_${opt.id}`);
+                    input.disabled = true;
+                    
+                    const label = document.getElementById(`label-q${q.id}_${opt.id}`);
+                    label.classList.remove('cursor-pointer', 'hover:bg-slate-50', 'ring-2', 'ring-blue-500', 'border-blue-300');
+                    label.classList.add('opacity-70');
+
+                    // Highlight Correct
+                    if (opt.id === q.correct) {
+                        label.classList.remove('opacity-70');
+                        label.classList.add('bg-green-100', 'border-green-500', 'border-2');
+                        label.innerHTML += `<div class="absolute right-4 top-1/2 transform -translate-y-1/2 text-green-600 font-bold">✓ Correta</div>`;
+                    }
+                    // Highlight Incorrect if selected
+                    else if (opt.id === userAnswer && !isCorrect) {
+                        label.classList.remove('opacity-70');
+                        label.classList.add('bg-red-50', 'border-red-400', 'border-2');
+                        label.innerHTML += `<div class="absolute right-4 top-1/2 transform -translate-y-1/2 text-red-500 font-bold">✗ Sua resposta</div>`;
+                    }
+                });
+
+                // Show explanation
+                document.getElementById(`explanation-${q.id}`).classList.remove('hidden');
+                
+                // Card border color based on result
+                const card = document.getElementById(`card-${q.id}`);
+                card.classList.remove('border-slate-200');
+                if (isCorrect) {
+                    card.classList.add('border-green-400', 'shadow-md');
+                } else {
+                    card.classList.add('border-red-400', 'shadow-md');
+                }
+            });
+
+            // Update Score Board
+            const scoreBoard = document.getElementById('score-board');
+            document.getElementById('score-correct').innerText = score;
+            
+            let msg = "";
+            let percentage = (score / quizData.length) * 100;
+            if(percentage >= 90) msg = "Excelente desempenho! Você dominou o assunto. 🏆";
+            else if (percentage >= 70) msg = "Ótimo trabalho! Você tem um bom raciocínio clínico e histórico. 👏";
+            else if (percentage >= 50) msg = "Bom! Mas vale a pena revisar o gabarito comentado para aparar as arestas. 📚";
+            else msg = "Não desanime! Revise os comentários com atenção, essa matéria exige atenção aos detalhes. 💪";
+            
+            document.getElementById('score-message').innerText = msg;
+            scoreBoard.classList.remove('hidden');
+            document.getElementById('submit-container').classList.add('hidden');
+
+            // Scroll to top to see score
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize Quiz
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
